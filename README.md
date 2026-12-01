@@ -1,19 +1,23 @@
 # Wolfpack Today
 
-NC State 学生的 Windows 桌面小组件。首页并排显示日程和任务，可以查看 Moodle 公告，也可以问课程助手最近有哪些截止日期。
+A Windows desktop widget for NC State students. See your schedule and assignments together, read Moodle announcements, and ask the course assistant about upcoming deadlines.
 
-**[下载 Windows x64 版（ZIP）](https://github.com/zhilianghu19/Wolfpacktoday/raw/refs/heads/main/downloads/WolfpackToday-Windows-x64.zip)** · [English](README.en.md)
+**[Download Wolfpack Today for Windows x64 (ZIP)](https://github.com/zhilianghu19/Wolfpacktoday/raw/refs/heads/main/downloads/WolfpackToday-Windows-x64.zip)** · [中文](README.zh-CN.md)
 
-## 下载和运行
+## Run the app
 
-1. 下载 **WolfpackToday-Windows-x64.zip**，在文件资源管理器里右键选择 **全部解压**。
-2. 打开解压后的文件夹，双击 **WolfpackToday.exe**。移动程序时请移动整个文件夹，保留旁边的助手程序、DLL 和 `ui` 目录。
-3. 点 **··· → Settings → Connect → Sign in to Moodle** 连接学校账号。要使用课程助手，到 **Moodle → Model** 选择模型。
+1. Download **WolfpackToday-Windows-x64.zip** and select **Extract All** in File Explorer.
+2. Open the extracted folder and double-click **WolfpackToday.exe**. Keep the helper, DLLs and `ui` folder beside it. Python, Node.js and Git are only needed for development.
+3. Open **··· → Settings → Connect → Sign in to Moodle** to connect your NC State account. To use the assistant, choose a model in **Moodle → Model**.
 
-支持 Windows 10/11 x64，需要 .NET Framework 4.8 和 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。普通用户无需安装 Python、Node.js 或 Git。
+Runs on Windows 10/11 x64 with .NET Framework 4.8 and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
 
-## Google Calendar 和 Gmail
+## Google Calendar and Gmail
 
-公开下载包含 Google 集成代码。要启用登录按钮，需要为自己的部署启用 Calendar API（读取邮件还需要 Gmail API），创建 Google OAuth **Desktop app** 客户端，将下载的文件命名为 `google-oauth-desktop.json`，放在 **CourseAgent.exe** 旁边，再重新启动组件。读取日历、写入日历和读取邮件分别授权。压缩包不含用户账号或令牌。
+The public ZIP includes the Google integration. To enable the sign-in buttons, supply a Google OAuth **Desktop app** client for your deployment. Enable the Calendar API (and Gmail API for mail), save the downloaded client file as `google-oauth-desktop.json` beside **CourseAgent.exe**, and restart the widget. Calendar reading, calendar writing and Gmail access have separate consent steps. The portable package contains no user account or tokens.
 
-[功能与源码构建指南](WOLFPACK.md) · 本项目基于 [OyangDer 的 Still Today](https://github.com/OyangDer/still-today)，沿用 [MIT 许可证](LICENSE)。
+## Development
+
+Build the Svelte UI with pnpm, build the Python helper with PyInstaller, then compile the C# host. [Build instructions and feature guide](WOLFPACK.md)
+
+Based on [Still Today by OyangDer](https://github.com/OyangDer/still-today). Distributed under the [MIT license](LICENSE).
