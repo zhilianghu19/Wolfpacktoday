@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+/artifacts/installer/
+/Windows/google-oauth-desktop.json
+/artifacts/
+/Windows/*
+!/Windows/licenses/
+/host/agent-bin/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+client_secret*.json
+google-oauth-desktop.json
+*.db
+*.db-wal
+*.db-shm
